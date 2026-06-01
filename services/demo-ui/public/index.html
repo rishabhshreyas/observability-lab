@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LGTM Observability Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="app-mark" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">LGTM Observability Lab</p>
+          <h1>Checkout telemetry workspace</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="local-badge">Local only</span>
+        <div class="grafana-menu">
+          <button id="grafanaMenuButton" class="menu-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="grafanaMenu">
+            Open in Grafana
+            <span aria-hidden="true">v</span>
+          </button>
+          <nav id="grafanaMenu" class="menu-list" aria-label="Grafana links" hidden>
+            <a href="http://localhost:3000/d/lgtm-otel-lab/lgtm-opentelemetry-lab" target="_blank" rel="noreferrer">Dashboard</a>
+            <a href="http://localhost:3000/explore" target="_blank" rel="noreferrer">Explore</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="workspace-grid" aria-label="Checkout workspace">
+        <div class="checkout-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Demo product</p>
+              <h2 id="product-title">Wireless Headphones</h2>
+            </div>
+            <strong class="price">$42.00</strong>
+          </div>
+
+          <div class="product-stage" aria-labelledby="product-title">
+            <div class="product-visual" aria-hidden="true">
+              <div class="headband"></div>
+              <div class="earcup left"></div>
+              <div class="earcup right"></div>
+            </div>
+
+            <div class="product-details">
+              <div>
+                <span>Fulfillment</span>
+                <strong>Digital demo order</strong>
+              </div>
+              <div>
+                <span>Payment path</span>
+                <strong>Gateway to payment service</strong>
+              </div>
+              <div>
+                <span>Telemetry</span>
+                <strong>Metrics, logs, traces</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-wrap">
+            <p class="control-label">Checkout actions</p>
+            <div class="actions" aria-label="Checkout actions">
+              <button class="scenario-button active" data-mode="normal" aria-pressed="true">Checkout</button>
+              <button class="scenario-button" data-mode="slow" aria-pressed="false">Slow Payment</button>
+              <button class="scenario-button" data-mode="fail" aria-pressed="false">Payment Failure</button>
+              <button class="scenario-button" data-mode="random" aria-pressed="false">Random Traffic</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="transaction-panel" aria-labelledby="transaction-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Current transaction</p>
+              <h2 id="transaction-title">Investigation handle</h2>
+            </div>
+          </div>
+
+          <div id="latestResult" class="result empty" aria-live="polite">
+            <div class="status-line">
+              <span class="status-dot"></span>
+              <strong>No checkout run yet</strong>
+            </div>
+            <div class="result-grid">
+              <div>
+                <span>Trace ID</span>
+                <code>Waiting for request</code>
+              </div>
+              <div>
+                <span>Order ID</span>
+                <code>Not created</code>
+              </div>
+              <div>
+                <span>Latency</span>
+                <code>-</code>
+              </div>
+            </div>
+            <p class="result-note">Run a checkout action to create a traceable transaction.</p>
+            <div id="traceActions" class="trace-actions" hidden>
+              <button id="copyTraceButton" class="small-button" type="button">Copy Trace ID</button>
+              <a id="openExploreLink" class="action-link" href="http://localhost:3000/explore" target="_blank" rel="noreferrer">Open Explore</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="feed-panel" aria-labelledby="feed-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Live outcome feed</p>
+            <h2 id="feed-title">Recent checkout attempts</h2>
+          </div>
+          <button id="clearButton" class="small-button">Clear</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Scenario</th>
+                <th>Status</th>
+                <th>Latency</th>
+                <th>Order ID</th>
+                <th>Trace ID</th>
+              </tr>
+            </thead>
+            <tbody id="attemptsBody">
+              <tr class="placeholder-row">
+                <td colspan="6">No attempts yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
